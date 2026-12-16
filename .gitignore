@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# 本地工作区元数据
+.workbuddy/
+
+# 编辑器 / IDE
+.idea/
+*.iml
+.vscode/
+
+# 构建产物（各端子工程已各自 .gitignore，这里兜底）
+**/build/
+.gradle/
+.hvigor/
+node_modules/
+oh_modules/
+DerivedData/
+
+# 敏感：签名库与本机配置（勿提交）
+*.jks
+*.keystore
+keystore.properties
+local.properties

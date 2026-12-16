@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Switch commissioning tool over BLE serial"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "SwitchConfig main ability"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SwitchConfig"
+    },
+    {
+      "name": "reason_bluetooth",
+      "value": "Scan and connect BLE serial modules to configure switches"
+    },
+    {
+      "name": "reason_internet",
+      "value": "Connect to switches on the local management network"
+    },
+    {
+      "name": "reason_network_info",
+      "value": "Check whether the current network is an internal network"
+    }
+  ]
+}

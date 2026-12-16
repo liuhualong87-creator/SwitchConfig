@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "交换机开局运维工具（蓝牙串口）"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "SwitchConfig 主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SwitchConfig"
+    },
+    {
+      "name": "reason_bluetooth",
+      "value": "扫描并连接蓝牙串口模块以配置交换机"
+    },
+    {
+      "name": "reason_internet",
+      "value": "连接内网管理地址上的交换机"
+    },
+    {
+      "name": "reason_network_info",
+      "value": "判断当前网络是否为内网环境"
+    }
+  ]
+}

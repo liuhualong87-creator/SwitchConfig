@@ -1,0 +1,18 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/BluetoothPage",
+    "pages/TerminalPage",
+    "pages/ConfigPage",
+    "pages/TemplatePage",
+    "pages/BackupPage",
+    "pages/InspectPage",
+    "pages/DevicesPage",
+    "pages/SettingsPage",
+    "pages/BatchPage",
+    "pages/CompliancePage",
+    "pages/TopologyPage",
+    "pages/PlanPage",
+    "pages/AssetPage"
+  ]
+}

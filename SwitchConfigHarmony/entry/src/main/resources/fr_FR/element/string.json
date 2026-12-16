@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Outil de mise en service de commutateur via port série Bluetooth"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Capacité principale SwitchConfig"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SwitchConfig"
+    },
+    {
+      "name": "reason_bluetooth",
+      "value": "Scanner et connecter des modules série Bluetooth pour configurer les commutateurs"
+    },
+    {
+      "name": "reason_internet",
+      "value": "Se connecter aux commutateurs sur le réseau de gestion interne"
+    },
+    {
+      "name": "reason_network_info",
+      "value": "Vérifier si le réseau actuel est un réseau interne"
+    }
+  ]
+}

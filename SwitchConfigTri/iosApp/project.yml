@@ -1,0 +1,87 @@
+# XcodeGen specification for the SwitchConfig iOS client.
+#
+# Usage:
+#   brew install xcodegen
+#   cd iosApp && xcodegen generate
+#   open SwitchConfig.xcodeproj
+#
+# The Kotlin Multiplatform framework is built by the pre-build script and is
+# NOT a checked-in XCFramework. SharedCore is a *static* framework, therefore
+# it is linked with OTHER_LDFLAGS + FRAMEWORK_SEARCH_PATHS instead of being
+# referenced as a build-file dependency (XcodeGen would otherwise want the
+# framework to exist at generation time). It must not be embedded.
+#
+# Requirements before the first Xcode build:
+#   - JDK 17+ and the Gradle wrapper at ../gradlew
+#   - Set your development team in Signing & Capabilities for device builds.
+#
+# The hand-written SwitchConfig.xcodeproj uses the same configuration.
+
+name: SwitchConfig
+
+options:
+  minimumXcodeGenVersion: "2.38.0"
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CODE_SIGN_STYLE: Automatic
+    CLANG_ENABLE_MODULES: YES
+
+targets:
+  SwitchConfig:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: SwitchConfig
+        excludes:
+          - "Info.plist"
+    info:
+      path: SwitchConfig/Info.plist
+      properties:
+        CFBundleDisplayName: SwitchConfig
+        CFBundleShortVersionString: "1.1.1"
+        CFBundleVersion: "111"
+        LSRequiresIPhoneOS: true
+        UIApplicationSupportsIndirectInputEvents: true
+        UIUserInterfaceStyle: Dark
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSBluetoothAlwaysUsageDescription: "Bluetooth access is required to scan and connect to the switch console BLE serial module."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.switchconfig.app
+        PRODUCT_NAME: SwitchConfig
+        MARKETING_VERSION: "1.1.1"
+        CURRENT_PROJECT_VERSION: "111"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        FRAMEWORK_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/../shared-core/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-framework"
+          - "SharedCore"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+    preBuildScripts:
+      - name: Build SharedCore KMP framework
+        basedOnDependencyAnalysis: false
+        script: |
+          # Kotlin Multiplatform direct integration. Xcode provides CONFIGURATION,
+          # SDK_NAME, ARCHS, TARGET_BUILD_DIR and FRAMEWORKS_FOLDER_PATH.
+          cd "$SRCROOT/.."
+          ./gradlew :shared-core:embedAndSignAppleFrameworkForXcode
+    scheme:
+      testTargets: []
